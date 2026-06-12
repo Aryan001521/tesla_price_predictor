@@ -78,7 +78,9 @@ st.markdown("""
 # -----------------------
 @st.cache_data
 def load_data():
-    df = yf.download("TSLA", start="2015-01-01", end="2026-01-01")
+    import datetime
+    today = datetime.date.today().strftime("%Y-%m-%d")
+    df = yf.download("TSLA", start="2015-01-01", end=today)
     df.columns = df.columns.get_level_values(0)  # Fix MultiIndex
     df.reset_index(inplace=True)
     return df
